@@ -9,7 +9,17 @@ from aiogram import F
 from functools import lru_cache
 from datetime import datetime, timedelta
 import time
-from config import TOKEN, CMC_API_KEY
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+TOKEN = os.getenv("TOKEN")
+CMC_API_KEY = os.getenv("CMC_API_KEY")
+
+if not TOKEN or not CMC_API_KEY:
+    print("ОШИБКА: Укажи TOKEN и CMC_API_KEY в переменных окружения!")
+    exit(1)
 
 bot = Bot(token=TOKEN)
 dp = Dispatcher()
